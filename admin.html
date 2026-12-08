@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JalSetu Belagavi | Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="admin-app">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="brand"><span class="brand-icon">💧</span><div><b>JalSetu</b><small>Belagavi Authority</small></div></div>
+    <div class="admin-label">ADMIN CONSOLE</div>
+    <nav>
+      <button class="side-link active" data-view="overview">▦ <span>Overview</span></button>
+      <button class="side-link" data-view="complaints">⚠ <span>Manage Reports</span><i id="pendingBadge">4</i></button>
+      <button class="side-link" data-view="emergencies">🚚 <span>Emergency Requests</span></button>
+      <button class="side-link" data-view="areas">📍 <span>Area Monitoring</span></button>
+      <button class="side-link" data-view="schedule">▦ <span>Supply Schedule</span></button>
+      <button class="side-link" data-view="users">♙ <span>Citizens</span></button>
+    </nav>
+    <div class="sidebar-bottom"><button class="side-link" data-view="settings">⚙ <span>Settings</span></button><a href="index.html">↩ Citizen Website</a></div>
+    <div class="sidebar-foot">JalSetu Belagavi<br><span>Water-secure city initiative</span></div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div><small class="breadcrumb">Administration / <b id="crumb">Overview</b></small><h1 id="viewTitle">Admin Dashboard</h1></div>
+      <div class="top-actions"><button class="icon-btn" title="Notifications">♧ <sup>4</sup></button><div class="admin-avatar">AD</div><div class="admin-name"><b>Water Authority</b><small>Administrator</small></div></div>
+    </header>
+
+    <section class="view" id="overview">
+      <div class="welcome"><div><span>WATER MANAGEMENT CONTROL CENTRE</span><h2>Good evening, Administrator 👋</h2><p>Monitor reports, supply operations and water-risk alerts across Belagavi.</p></div><div class="date-chip">● System demo · Sample data</div></div>
+      <div class="metrics">
+        <article class="metric"><div class="metric-top"><span>Total Citizens</span><b class="metric-icon blue">♙</b></div><strong>12,450</strong><small>Registered demo users</small></article>
+        <article class="metric"><div class="metric-top"><span>Reports Received</span><b class="metric-icon purple">▤</b></div><strong id="totalReports">86</strong><small>Across all areas</small></article>
+        <article class="metric"><div class="metric-top"><span>Open Complaints</span><b class="metric-icon red">⚠</b></div><strong id="openReports">24</strong><small>Require attention</small></article>
+        <article class="metric"><div class="metric-top"><span>Emergency Requests</span><b class="metric-icon orange">🚚</b></div><strong id="emergencyCount">17</strong><small>Sample requests</small></article>
+      </div>
+      <div class="overview-grid">
+        <article class="card area-card">
+          <div class="card-head"><div><h3>Area Risk Monitoring</h3><p>Illustrative risk indicators by locality</p></div><button class="text-btn" data-open="areas">View all →</button></div>
+          <div class="area-risk-row"><div class="area-dot high-dot"></div><div class="area-info"><b>Belagavi North</b><small>Low reservoir level · multiple complaints</small></div><strong class="risk-high">82% · High</strong></div>
+          <div class="area-risk-row"><div class="area-dot medium-dot"></div><div class="area-info"><b>Rajarampuri</b><small>Supply delay reported</small></div><strong class="risk-medium">54% · Moderate</strong></div>
+          <div class="area-risk-row"><div class="area-dot low-dot"></div><div class="area-info"><b>Tilakwadi</b><small>Supply operating normally</small></div><strong class="risk-low">18% · Low</strong></div>
+          <div class="area-risk-row"><div class="area-dot low-dot"></div><div class="area-info"><b>Belagavi South</b><small>No major alerts</small></div><strong class="risk-low">12% · Low</strong></div>
+        </article>
+        <article class="card alert-card">
+          <div class="card-head"><div><h3>AI Risk Alert</h3><p>Prediction based on sample inputs</p></div><span class="ai-pill">✦ AI Insight</span></div>
+          <div class="alert-score"><strong>82%</strong><span>HIGH SHORTAGE RISK</span></div>
+          <h4>Belagavi North</h4><p>Potential shortage window: <b>24–48 hours</b></p>
+          <div class="alert-reasons"><span>✓ Low reservoir level</span><span>✓ Multiple citizen reports</span><span>✓ Supply delay</span></div>
+          <button class="primary-btn" data-open="areas">Review risk details</button>
+          <small class="note">Prototype only: not a verified municipal forecast.</small>
+        </article>
+        <article class="card table-card">
+          <div class="card-head"><div><h3>Latest Citizen Reports</h3><p>Review and update complaint status</p></div><button class="text-btn" data-open="complaints">Manage reports →</button></div>
+          <div class="table-scroll"><table><thead><tr><th>Report ID</th><th>Issue</th><th>Area</th><th>Priority</th><th>Status</th></tr></thead><tbody id="overviewReportRows"></tbody></table></div>
+        </article>
+        <article class="card activity-card">
+          <div class="card-head"><div><h3>Recent Activity</h3><p>Latest system events</p></div></div>
+          <div class="activity"><span class="activity-icon red-bg">⚠</span><div><b>Pipeline leakage reported</b><small>Belagavi North · 20 minutes ago</small></div></div>
+          <div class="activity"><span class="activity-icon green-bg">✓</span><div><b>Water supply restored</b><small>Rajarampuri · 1 hour ago</small></div></div>
+          <div class="activity"><span class="activity-icon blue-bg">♙</span><div><b>New citizen registered</b><small>Tilakwadi · 2 hours ago</small></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view hidden" id="complaints">
+      <div class="section-intro"><div><h2>Manage Citizen Reports</h2><p>Review complaints and update their progress.</p></div><select id="reportFilter"><option value="All">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div>
+      <article class="card table-card"><div class="table-scroll"><table><thead><tr><th>ID</th><th>Problem</th><th>Area</th><th>Reported</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead><tbody id="allReportRows"></tbody></table></div></article>
+    </section>
+
+    <section class="view hidden" id="emergencies">
+      <div class="section-intro"><div><h2>Emergency Water Requests</h2><p>Review requests for tanker or urgent water support.</p></div></div>
+      <article class="card table-card"><div class="table-scroll"><table><thead><tr><th>Request ID</th><th>Area</th><th>People</th><th>Quantity</th><th>Address</th><th>Status</th><th>Action</th></tr></thead><tbody id="emergencyRows"></tbody></table></div></article>
+    </section>
+
+    <section class="view hidden" id="areas">
+      <div class="section-intro"><div><h2>Area Monitoring & Risk</h2><p>Illustrative area-level water status and risk indicators.</p></div></div>
+      <div class="area-grid" id="areaCards"></div>
+    </section>
+
+    <section class="view hidden" id="schedule">
+      <div class="section-intro"><div><h2>Water Supply Schedule</h2><p>Manage planned supply timings by locality.</p></div></div>
+      <article class="card schedule-editor">
+        <form id="scheduleForm">
+          <label>Area<select id="scheduleArea"><option>Belagavi North</option><option>Belagavi South</option><option>Tilakwadi</option><option>Udyambag</option><option>Rajarampuri</option></select></label>
+          <label>Supply day<input id="supplyDay" value="Tomorrow" required></label>
+          <label>Time<input id="supplyTime" type="time" value="06:00" required></label>
+          <label>Status<select id="supplyStatus"><option>On Time</option><option>Delayed</option><option>Cancelled</option></select></label>
+          <button class="primary-btn">Save Schedule</button>
+        </form>
+        <div class="table-scroll"><table><thead><tr><th>Area</th><th>Supply day</th><th>Time</th><th>Status</th></tr></thead><tbody id="scheduleRows"></tbody></table></div>
+      </article>
+    </section>
+
+    <section class="view hidden" id="users">
+      <div class="section-intro"><div><h2>Citizen Directory</h2><p>Sample registered-citizen overview.</p></div></div>
+      <article class="card table-card"><div class="table-scroll"><table><thead><tr><th>Citizen ID</th><th>Name</th><th>Area</th><th>Contact</th><th>Account</th></tr></thead><tbody>
+        <tr><td>U1001</td><td>Sample Citizen 1</td><td>Belagavi North</td><td>Not displayed</td><td><span class="status active-status">Active</span></td></tr>
+        <tr><td>U1002</td><td>Sample Citizen 2</td><td>Tilakwadi</td><td>Not displayed</td><td><span class="status active-status">Active</span></td></tr>
+        <tr><td>U1003</td><td>Sample Citizen 3</td><td>Udyambag</td><td>Not displayed</td><td><span class="status active-status">Active</span></td></tr>
+      </tbody></table></div></article>
+    </section>
+
+    <section class="view hidden" id="settings">
+      <div class="section-intro"><div><h2>Admin Settings</h2><p>Prototype settings panel.</p></div></div>
+      <article class="card settings-card"><h3>Authority profile</h3><p><b>Role:</b> Administrator</p><p><b>Platform:</b> JalSetu Belagavi</p><p><b>Environment:</b> Frontend demo</p><p class="note">Authentication, permissions and audit logs must be implemented securely in the backend before deployment.</p></article>
+    </section>
+    <footer>💧 JalSetu Belagavi <span>Admin Control Centre · Demo interface</span></footer>
+  </main>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Dashboard | JalSetu Belagavi</title>
+  <link rel="icon" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/booking.css"><link rel="stylesheet" href="css/tracking.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard" data-page="dashboard"><img src="assets/images/logo.svg" alt=""><span><b>JalSetu</b><small>BELAGAVI</small></span></a>
+    <nav>
+      <button class="nav-link" data-page="dashboard"><i class="fa-solid fa-gauge"></i>Dashboard</button>
+      <button class="nav-link" data-page="schedule"><i class="fa-solid fa-calendar-days"></i>Water Supply Schedule</button>
+      <button class="nav-link" data-page="report"><i class="fa-solid fa-triangle-exclamation"></i>Report Water Problem</button>
+      <button class="nav-link" data-page="emergency"><i class="fa-solid fa-truck-medical"></i>Emergency Water Request</button>
+      <button class="nav-link" data-page="sources"><i class="fa-solid fa-location-dot"></i>Nearby Water Sources</button>
+      <button class="nav-link" data-page="complaints"><i class="fa-solid fa-clipboard-list"></i>My Complaints</button>
+      <button class="nav-link" data-page="orders"><i class="fa-solid fa-truck-droplet"></i>My Tanker Orders</button>
+      <button class="nav-link" data-page="notifications"><i class="fa-solid fa-bell"></i>Notifications</button>
+      <button class="nav-link" data-page="profile"><i class="fa-solid fa-user"></i>My Profile</button>
+      <button class="nav-link" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+    </nav>
+    <p class="side-note">Every drop counts.<br><b>Save water, secure tomorrow.</b></p>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" placeholder="Search orders, complaints, areas..." autocomplete="off"><div id="searchResults" class="search-results"></div></div>
+      <button class="icon-btn" id="bellBtn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="badge" id="bellBadge"></span></button>
+      <button class="profile-chip" data-page="profile"><span class="avatar" id="avatar">A</span><span id="hdrName"></span></button>
+    </header>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section class="page" id="page-dashboard">
+        <div class="hero"><div><span class="eyebrow">CITIZEN DASHBOARD</span><h1 id="welcome">Welcome</h1><p>Order water tankers, track deliveries live and report water problems – all in one place.</p><a class="btn" href="#order" id="heroOrder"><i class="fa-solid fa-truck-droplet"></i> Order a Tanker</a></div><img src="assets/images/water-hero.svg" alt="Water tanker illustration"></div>
+        <div class="stats" id="stats"></div>
+
+        <div class="card" id="order">
+          <div class="card-head"><h2><i class="fa-solid fa-truck-droplet"></i> ORDER A WATER TANKER</h2><span class="tag">Demo pricing</span></div>
+          <form id="orderForm" class="order-grid" novalidate>
+            <div class="cols">
+              <div class="field"><label for="bName">Customer Name</label><input id="bName" placeholder="Full name"></div>
+              <div class="field"><label for="bMobile">Mobile Number</label><input id="bMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></div>
+              <div class="field"><label for="bArea">Delivery Area</label><select id="bArea"></select></div>
+              <div class="field"><label for="bDate">Preferred Delivery Date</label><input type="date" id="bDate"></div>
+              <div class="field full"><label for="bAddress">Full Delivery Address</label><textarea id="bAddress" rows="2" placeholder="House no., street, landmark"></textarea></div>
+              <div class="field full"><label>Water Quantity</label><div class="chips" id="qtyOpts"></div></div>
+              <div class="field full"><label>Available Delivery Time Slots</label><div class="slots" id="slotOpts"></div></div>
+            </div>
+            <div class="side">
+              <div class="field"><label>Select delivery location on map <small>(click map or drag pin)</small></label><div id="pickMap" class="map small"></div><small id="bLoc" class="muted"></small></div>
+              <div class="cost" id="costBox"></div>
+              <button class="btn block" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Order</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" id="tracking">
+          <div class="card-head"><h2><i class="fa-solid fa-map-location-dot"></i> Live Tanker Tracking</h2><span class="tag warn">DEMO – simulated GPS data</span></div>
+          <div class="track-bar"><select id="trackSelect"></select><button class="btn" id="simBtn"><i class="fa-solid fa-play"></i> Start Simulation</button><button class="btn ghost" id="simReset"><i class="fa-solid fa-rotate-left"></i> Reset Demo</button></div>
+          <div class="track-grid">
+            <div class="map-wrap"><div id="trackMap" class="map large"></div><div class="map-empty" id="trackEmpty">No tanker orders yet. Order a tanker to start tracking.</div></div>
+            <div class="track-side">
+              <div class="info-grid"><div><span>Tanker ID</span><b id="tId">—</b></div><div><span>Estimated Arrival</span><b id="tEta">—</b></div><div><span>Remaining Distance</span><b id="tDist">—</b></div><div><span>Driver</span><b id="tDriver">—</b></div></div>
+              <ol class="steps" id="steps"></ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="card"><div class="card-head"><h2>Today's Water Supply</h2><button class="link" data-page="schedule">View all</button></div><ul class="list" id="dashSchedule"></ul></div>
+          <div class="card"><div class="card-head"><h2>Latest Notifications</h2><button class="link" data-page="notifications">View all</button></div><div id="dashNotifs"></div></div>
+        </div>
+      </section>
+
+      <!-- SCHEDULE -->
+      <section class="page" id="page-schedule" hidden>
+        <div class="card"><div class="card-head"><h2>Water Supply Schedule</h2><select id="schedFilter" class="small-select"><option value="">All statuses</option><option>On Time</option><option>Delayed</option><option>Changed</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>Area</th><th>Supply Time</th><th>Status</th></tr></thead><tbody id="schedBody"></tbody></table></div></div>
+      </section>
+
+      <!-- REPORT -->
+      <section class="page" id="page-report" hidden>
+        <div class="card narrow"><div class="card-head"><h2>Report Water Problem</h2></div>
+          <form id="reportForm" novalidate>
+            <div class="field"><label for="rCat">Complaint Category</label><select id="rCat"><option value="">Select category</option><option>Pipeline Leakage</option><option>No Water Supply</option><option>Low Water Pressure</option><option>Dirty Water</option><option>Other</option></select></div>
+            <div class="field"><label for="rDesc">Description</label><textarea id="rDesc" rows="3" placeholder="Describe the problem"></textarea></div>
+            <div class="cols"><div class="field"><label for="rArea">Area</label><select id="rArea"></select></div><div class="field"><label for="rAddr">Address</label><input id="rAddr" placeholder="Street / landmark"></div></div>
+            <div class="field"><label for="rImg">Upload Image (optional)</label><input type="file" id="rImg" accept="image/*"></div>
+            <button class="btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Complaint</button>
+          </form></div>
+      </section>
+
+      <!-- EMERGENCY -->
+      <section class="page" id="page-emergency" hidden>
+        <div class="card narrow"><div class="card-head"><h2>Emergency Water Request</h2><span class="tag danger">Priority</span></div>
+          <form id="emForm" novalidate>
+            <div class="cols"><div class="field"><label for="eName">Customer Name</label><input id="eName"></div><div class="field"><label for="eMobile">Contact Number</label><input id="eMobile" inputmode="numeric" maxlength="10"></div>
+              <div class="field"><label for="eArea">Area</label><select id="eArea"></select></div><div class="field"><label for="eQty">Water Quantity</label><select id="eQty"><option>500</option><option>1000</option><option>2000</option><option>5000</option></select></div></div>
+            <div class="field"><label for="eAddr">Location / Full Address</label><textarea id="eAddr" rows="2"></textarea></div>
+            <div class="field"><label for="eReason">Emergency Reason</label><select id="eReason"><option value="">Select reason</option><option>No water for 24+ hours</option><option>Medical / hospital need</option><option>Pipeline burst</option><option>Fire safety</option><option>Other</option></select></div>
+            <button class="btn danger" type="submit"><i class="fa-solid fa-truck-medical"></i> Submit Emergency Request</button>
+          </form></div>
+      </section>
+
+      <!-- SOURCES -->
+      <section class="page" id="page-sources" hidden>
+        <div class="card"><div class="card-head"><h2>Nearby Water Sources</h2><span class="tag warn">Sample locations</span></div>
+          <div class="chips filter" id="srcFilter"></div><div id="srcMap" class="map large"></div><ul class="list" id="srcList"></ul></div>
+      </section>
+
+      <!-- COMPLAINTS -->
+      <section class="page" id="page-complaints" hidden>
+        <div class="card"><div class="card-head"><h2>My Complaints</h2><div class="chips filter" id="cmpFilter"></div></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Category</th><th>Area</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody id="cmpBody"></tbody></table></div></div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="page" id="page-orders" hidden>
+        <div class="card"><div class="card-head"><h2>My Tanker Orders</h2><button class="btn" data-page="dashboard" id="newOrder"><i class="fa-solid fa-plus"></i> New Order</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Booked</th><th>Qty</th><th>Delivery Address</th><th>Slot</th><th>Cost</th><th>Tanker / Driver</th><th>Status</th><th></th></tr></thead><tbody id="ordBody"></tbody></table></div></div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="page" id="page-notifications" hidden>
+        <div class="card"><div class="card-head"><h2>Notifications</h2><button class="btn ghost" id="readAll"><i class="fa-solid fa-check-double"></i> Mark all read</button></div><div id="notifList"></div></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="page" id="page-profile" hidden>
+        <div class="card narrow"><div class="card-head"><h2>My Profile</h2><button class="btn ghost" id="editProfile"><i class="fa-solid fa-pen"></i> Edit Profile</button></div>
+          <div id="profView" class="prof"></div>
+          <form id="profForm" hidden novalidate>
+            <div class="field"><label for="pName">Name</label><input id="pName"></div><div class="field"><label for="pEmail">Email</label><input id="pEmail" type="email"></div>
+            <div class="field"><label for="pMobile">Mobile Number</label><input id="pMobile" inputmode="numeric" maxlength="10"></div><div class="field"><label for="pArea">Area</label><select id="pArea"></select></div>
+            <div class="field"><label for="pAddr">Address</label><textarea id="pAddr" rows="2"></textarea></div>
+            <button class="btn" type="submit">Save Changes</button> <button class="btn ghost" type="button" id="cancelProfile">Cancel</button>
+          </form></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="modal" id="modal"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="js/app.js"></script><script src="js/notifications.js"></script><script src="js/profile.js"></script>
+<script src="js/booking.js"></script><script src="js/complaints.js"></script><script src="js/tracking.js"></script><script src="js/navigation.js"></script>
+</body>
+</html>

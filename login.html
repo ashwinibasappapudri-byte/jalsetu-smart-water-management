@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | JalSetu Belagavi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <main class="login-shell">
+    <section class="visual-panel">
+      <a class="brand" href="index.html"><span class="drop">💧</span><span><b>JalSetu</b><small>BELAGAVI SMART WATER</small></span></a>
+      <div class="visual-copy"><span class="eyebrow">SMART WATER. STRONGER COMMUNITY.</span><h1>Every drop<br>counts.</h1><p>One platform to monitor water availability, report issues and help build a water-secure Belagavi.</p></div>
+      <div class="visual-stat"><span>💧</span><div><b>Water information in one place</b><small>Connect citizens and water authorities</small></div></div>
+      <div class="water-wave"></div>
+    </section>
+    <section class="form-panel">
+      <div class="mobile-brand">💧 <b>JalSetu Belagavi</b></div>
+      <div class="login-card">
+        <div class="heading"><span class="eyebrow">WELCOME TO JALSETU</span><h2>Sign in to continue</h2><p>Choose how you want to access the platform.</p></div>
+        <div class="role-switch" role="tablist" aria-label="Choose login type">
+          <button type="button" class="role-tab active" id="citizenTab" role="tab" aria-selected="true"><span>👤</span> Citizen</button>
+          <button type="button" class="role-tab" id="adminTab" role="tab" aria-selected="false"><span>🛡️</span> Admin</button>
+        </div>
+        <div class="role-note" id="roleNote">Access water status, report problems and track your requests.</div>
+        <form id="loginForm">
+          <label for="identity" id="identityLabel">Email or phone number</label>
+          <input id="identity" name="identity" type="text" placeholder="Enter your email or phone number" autocomplete="username" required>
+          <label for="password">Password</label>
+          <div class="password-wrap"><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" id="togglePassword" aria-label="Show password">Show</button></div>
+          <div class="form-row"><label class="remember"><input type="checkbox" id="remember"> Remember me</label><a href="#" id="forgotLink">Forgot password?</a></div>
+          <p class="message" id="message" aria-live="polite"></p>
+          <button class="submit-btn" id="submitBtn" type="submit">Login as Citizen <span>→</span></button>
+        </form>
+        <div class="signup" id="signupLine">New to JalSetu? <a href="index.html#register">Create a citizen account</a></div>
+        <div class="security-note"><span>🔒</span> Your account access should be protected by secure server authentication.</div>
+      </div>
+      <footer>© 2026 JalSetu Belagavi · Smart water management</footer>
+    </section>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>
